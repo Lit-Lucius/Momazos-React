@@ -2,15 +2,6 @@
 
 Aplicación web para publicar, votar, comentar y moderar memes, desarrollada en equipo para el curso CC5003: una SPA en React y un backend REST en TypeScript con Express, Mongoose y MongoDB.
 
-## Mi aporte
-
-- Ranking y anti-ranking de memes.
-- Arreglo de los likes: un voto por usuario, con opción de cambiarlo.
-- Primera versión de la vista de perfil y su diseño.
-- Configuración de puntajes, datos de demostración (seed), arranque con MongoDB en memoria y pruebas de las reacciones.
-
-Proyecto grupal.
-
 ## Tecnologías principales
 
 - React, React Router, TypeScript y Vite.
