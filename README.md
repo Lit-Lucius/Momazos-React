@@ -1,8 +1,15 @@
 # Momazos React
 
-Aplicación web de memes desarrollada para el curso CC5003. El proyecto está
-compuesto por una SPA en React y un backend REST en TypeScript con Express,
-Mongoose y MongoDB.
+Aplicación web para publicar, votar, comentar y moderar memes, desarrollada en equipo para el curso CC5003: una SPA en React y un backend REST en TypeScript con Express, Mongoose y MongoDB.
+
+## Mi aporte
+
+- Ranking y anti-ranking de memes.
+- Arreglo de los likes: un voto por usuario, con opción de cambiarlo.
+- Primera versión de la vista de perfil y su diseño.
+- Configuración de puntajes, datos de demostración (seed), arranque con MongoDB en memoria y pruebas de las reacciones.
+
+Proyecto grupal.
 
 ## Tecnologías principales
 
@@ -28,7 +35,7 @@ Crear `backend/.env` a partir de [`backend/.env.example`](./backend/.env.example
 ```env
 PORT=4000
 MONGO_URI=mongodb://127.0.0.1:27017/momazos_db
-JWT_SECRET=tu_secreto_super_seguro
+JWT_SECRET=reemplazar_por_un_secreto_aleatorio_seguro
 FRONTEND_URL=http://localhost:5173
 TEST_MONGODB_URI=mongodb://127.0.0.1:27017/momazos_test
 ```
@@ -61,6 +68,16 @@ npm install --prefix backend
 npm install --prefix frontend
 ```
 
+## Prueba rápida sin instalar MongoDB
+
+Después de instalar las dependencias:
+
+```powershell
+npm run dev
+```
+
+Levanta el frontend y un backend con MongoDB en memoria, ya con datos de demostración (se pierden al reiniciar). La primera vez descarga el binario de MongoDB. Requiere `backend/.env` con `JWT_SECRET`.
+
 ## Carga de datos de prueba
 
 Con MongoDB ejecutándose y `backend/.env` configurado, ejecutar desde la raíz:
@@ -70,15 +87,8 @@ npm run seed
 ```
 
 El seed crea usuarios, memes, comentarios y reacciones de demostración.
-También crea el usuario moderador:
-
-```text
-Email: admin@memes.com
-Contraseña: password123
-```
-
-La contraseña de demostración es compartida por los usuarios creados por el
-seed. No debe utilizarse como credencial real en producción.
+Las cuentas de demostración, incluida la de moderación, están definidas en
+`backend/src/scripts/seeds/seedDatabase.ts`. Son solo para desarrollo local.
 
 ## Ejecución local
 
@@ -136,7 +146,7 @@ Desde la raíz del repositorio:
 | `npm run build` | Compila el frontend y el backend. |
 | `npm run build:frontend` | Compila solamente el frontend. |
 | `npm run build:backend` | Compila solamente el backend. |
-| `npm test --prefix backend` | Ejecuta las pruebas del backend. |
+| `npm test --prefix backend` | Ejecuta las pruebas del backend (requiere MongoDB en ejecución). |
 
 ## API
 
@@ -159,33 +169,6 @@ Todos los endpoints del backend utilizan el prefijo `/api`.
 Las operaciones protegidas requieren una sesión válida. Las operaciones de
 moderación requieren el rol `moderator`.
 
-## Aplicación desplegada
+## Despliegue
 
-La aplicación se encuentra desplegada y operativa en el servidor del curso CC5003.
-
-**URL pública:** https://fullstack.dcc.uchile.cl:7039/
-
-### Configuración de producción
-
-- **Frontend:** React, TypeScript y Vite.
-- **Backend:** Node.js, Express y TypeScript.
-- **Base de datos:** MongoDB.
-- **Puerto asignado:** 7039.
-- **Protocolo:** HTTPS.
-- **Gestión del proceso:** PM2 (`momazos-react-7039`).
-
-### Funcionalidades verificadas
-
-- Registro e inicio de sesión.
-- Publicación de memes con imágenes.
-- Visualización y eliminación de memes.
-- Moderación y aprobación de publicaciones.
-- Votaciones positivas y negativas.
-- Publicación y visualización de comentarios.
-- Perfil de usuario y sistema de puntajes.
-- Ranking semanal.
-
-La aplicación utiliza MongoDB para almacenar los datos y mantiene las
-imágenes subidas en el directorio `backend/uploads` del servidor.
-
-**Estado del despliegue:** operativo.
+La aplicación se desplegó en el servidor del curso CC5003.
